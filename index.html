@@ -7,95 +7,100 @@
 <title>王茹 · 生日快乐</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;background:#04050a;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:#04050a;overflow:hidden;-webkit-tap-highlight-color:transparent;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
   #scene{position:fixed;inset:0;width:100%;height:100%;display:block}
   .vignette{position:fixed;inset:0;pointer-events:none;
-    background:radial-gradient(130% 95% at 50% 42%,rgba(0,0,0,0) 38%,rgba(0,0,0,.62) 100%)}
+    background:radial-gradient(130% 95% at 50% 42%,rgba(0,0,0,0) 38%,rgba(0,0,0,0.62) 100%)}
   #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
-  .ui{position:fixed;inset:0;pointer-events:none;color:#fff;
-    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+  .ui{position:fixed;inset:0;pointer-events:none;color:#fff}
 
   .badge{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
-    font-size:12px;letter-spacing:.3em;color:rgba(255,255,255,.55);opacity:0;
+    font-size:12px;letter-spacing:.3em;color:rgba(255,255,255,.5);opacity:0;
     font-variant-numeric:tabular-nums;white-space:nowrap}
 
-  /* ---- 照片镜头 ---- */
-  .shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;opacity:0;padding:0 0 9vh}
-  .frame{position:relative;width:min(84vw,452px);aspect-ratio:3/4;border-radius:6px;
-    transform:scale(1.04);filter:blur(10px) brightness(.75);opacity:0;
-    transition:opacity .85s ease,transform 1.5s cubic-bezier(.2,.7,.2,1),filter 1.1s ease;
-    box-shadow:0 0 0 1px rgba(255,220,170,.28),0 0 90px rgba(255,180,110,.30),0 30px 80px rgba(0,0,0,.7)}
-  .frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px}
-  .frame::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
-    box-shadow:inset 0 0 70px rgba(255,190,130,.20),inset 0 0 2px rgba(255,235,205,.55)}
-  .shot.on .frame{opacity:1;transform:scale(1);filter:blur(0) brightness(1.02)}
-  .sparkles{position:absolute;inset:0;pointer-events:none}
-  .sparkles i{position:absolute;width:3px;height:3px;border-radius:50%;
-    background:radial-gradient(circle,rgba(255,236,200,.95),rgba(255,190,120,0) 70%);
-    animation:float linear infinite;opacity:0}
-  @keyframes float{
-    0%{opacity:0;transform:translateY(0) scale(.6)}
-    15%{opacity:.9}
-    85%{opacity:.75}
-    100%{opacity:0;transform:translateY(-38px) scale(1.15)}
-  }
-  .cap{position:absolute;left:0;right:0;bottom:9vh;text-align:center;padding:0 8vw;
-    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-    font-size:clamp(15px,4.1vw,21px);line-height:2;letter-spacing:.04em;
-    color:rgba(255,244,226,.94);text-shadow:0 0 26px rgba(255,190,130,.45),0 2px 18px rgba(0,0,0,.9)}
-  .cap b{color:#ffdfa8;font-weight:600}
-  .cap i{font-style:normal;color:rgba(255,214,160,.75);font-size:.82em;letter-spacing:.22em;display:block;margin-bottom:10px}
-
-  #openword{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    opacity:0;transition:opacity .55s ease;pointer-events:none}
+  /* 开篇「生日快乐」 */
+  #openword{position:absolute;left:0;right:0;top:24vh;text-align:center;opacity:0;transition:opacity .5s ease}
   #openword span{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-    font-size:clamp(42px,12.4vw,80px);letter-spacing:.18em;font-weight:600;
+    font-size:clamp(38px,11.6vw,72px);letter-spacing:.18em;font-weight:600;
     background:linear-gradient(100deg,#fff8e6,#ffce8e 42%,#fff3d8 85%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 34px rgba(255,190,120,.55))}
-  #openword em{font-style:normal;margin-top:16px;font-size:10px;letter-spacing:.42em;color:rgba(255,216,166,.66)}
-  #intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    opacity:0;transition:opacity .5s ease}
-  #intro .i1{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-    font-size:clamp(30px,8.4vw,52px);letter-spacing:.14em;color:#ffe9c6;
-    text-shadow:0 0 40px rgba(255,190,120,.55)}
-  #intro .i2{margin-top:16px;font-size:10.5px;letter-spacing:.36em;color:rgba(255,225,180,.6)}
-  #sound{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;
-    padding:8px 15px;border-radius:999px;border:1px solid rgba(255,214,150,.35);
-    background:rgba(20,16,12,.55);color:#ffe6bf;font-size:11.5px;letter-spacing:.16em;
-    font-family:inherit;backdrop-filter:blur(8px);cursor:pointer;display:none}
-    #headline{position:absolute;left:0;right:0;bottom:9vh;text-align:center;opacity:0}
-  #headline .h1{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-    font-size:clamp(30px,7.2vw,60px);letter-spacing:.16em;font-weight:600;
-    text-shadow:0 0 26px rgba(255,214,150,.55),0 0 70px rgba(255,180,120,.28)}
-  #headline .h2{margin-top:14px;font-size:12px;letter-spacing:.42em;color:rgba(255,235,205,.68)}
+    filter:drop-shadow(0 0 30px rgba(255,190,120,.5))}
+  #openword em{display:block;font-style:normal;margin-top:14px;font-size:10px;letter-spacing:.4em;color:rgba(255,216,166,.6)}
 
+  /* 照片镜头 */
+  .shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;opacity:0;transition:opacity .55s ease;padding:0 0 12vh}
+  .frame{position:relative;width:min(78vw,420px);aspect-ratio:3/4;border-radius:6px;
+    transform:scale(1.05);filter:blur(12px) brightness(.75);opacity:0;
+    transition:opacity .7s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),filter .9s ease;
+    box-shadow:0 0 0 1px rgba(255,220,170,.28),0 0 80px rgba(180,150,255,.28),0 26px 70px rgba(0,0,0,.7)}
+  .frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px}
+  .shot.on{opacity:1}
+  .shot.on .frame{opacity:1;transform:scale(1);filter:blur(0) brightness(1.02)}
+  .cap{position:absolute;left:0;right:0;bottom:13vh;text-align:center;padding:0 8vw;opacity:0;
+    transition:opacity .8s ease .25s;
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+    font-size:clamp(15px,4.2vw,21px);line-height:2;letter-spacing:.04em;
+    color:rgba(255,244,226,.94);text-shadow:0 0 24px rgba(255,190,130,.4),0 2px 16px rgba(0,0,0,.9)}
+  .cap b{color:#ffdfa8;font-weight:600}
+  .shot.on .cap{opacity:1}
+
+  /* 结尾卡 */
   #final{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    opacity:0;pointer-events:none;padding:24px}
+    opacity:0;transition:opacity .7s ease;pointer-events:none;padding:24px}
+  #final.on{opacity:1;pointer-events:auto}
   .final-inner{width:min(560px,92vw);max-height:88vh;overflow:auto;text-align:center;
-    padding:34px 26px 26px;border-radius:22px;
-    background:linear-gradient(165deg,rgba(28,22,16,.84),rgba(12,10,9,.92));
+    padding:32px 24px 24px;border-radius:22px;
+    background:linear-gradient(165deg,rgba(28,22,16,.86),rgba(12,10,9,.93));
     border:1px solid rgba(255,214,150,.22);
     box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,236,200,.16);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-  .final-kicker{font-size:10px;letter-spacing:.34em;color:rgba(255,214,150,.62);margin-bottom:18px}
+  .final-kicker{font-size:10px;letter-spacing:.32em;color:rgba(255,214,150,.62);margin-bottom:16px}
   .final-title{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-    font-size:clamp(19px,4.6vw,28px);line-height:1.7;letter-spacing:.08em;color:#ffeccb}
-  .final-name{margin-top:18px;font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
-    font-size:clamp(24px,6.4vw,38px);letter-spacing:.1em;font-weight:600;
+    font-size:clamp(18px,4.5vw,27px);line-height:1.7;letter-spacing:.08em;color:#ffeccb}
+  .final-name{margin-top:16px;font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+    font-size:clamp(23px,6.2vw,36px);letter-spacing:.1em;font-weight:600;
     background:linear-gradient(100deg,#fff4dc,#ffc987 45%,#ffe9c4 90%);
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .final-date{margin-top:10px;font-size:11px;letter-spacing:.34em;color:rgba(255,235,205,.55)}
-  .final-hr{height:1px;margin:22px auto;width:64px;background:linear-gradient(90deg,transparent,rgba(255,214,150,.55),transparent)}
-  .final-bless{font-size:14px;line-height:2.05;color:rgba(255,244,224,.86);letter-spacing:.03em}
-  .thumbs{display:flex;gap:10px;justify-content:center;margin-top:20px}
-  .thumbs img{width:66px;height:88px;object-fit:cover;border-radius:3px;
+  .final-date{margin-top:9px;font-size:11px;letter-spacing:.32em;color:rgba(255,235,205,.55)}
+  .final-hr{height:1px;margin:20px auto;width:64px;background:linear-gradient(90deg,transparent,rgba(255,214,150,.55),transparent)}
+  .final-bless{font-size:13.5px;line-height:2;color:rgba(255,244,224,.86);letter-spacing:.03em}
+  .thumbs{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .thumbs img{width:62px;height:82px;object-fit:cover;border-radius:3px;
     box-shadow:0 0 0 1px rgba(255,214,150,.3),0 6px 18px rgba(0,0,0,.6)}
-  #replay{margin-top:24px;pointer-events:auto;cursor:pointer;
-    padding:11px 30px;border-radius:999px;font-size:12.5px;letter-spacing:.24em;
-    color:#2a1e0c;border:0;font-family:inherit;
+  #replay{margin-top:22px;cursor:pointer;padding:11px 28px;border-radius:999px;font-size:12.5px;
+    letter-spacing:.22em;color:#2a1e0c;border:0;font-family:inherit;
     background:linear-gradient(155deg,#f9ecc9,#e3c68f);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
+  /* 点击提示 */
+  #hint{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;
+    font-size:12px;letter-spacing:.3em;color:rgba(255,222,180,.78);opacity:0;transition:opacity .5s ease}
+  #hint.on{opacity:1;animation:breath 2.2s ease-in-out infinite}
+  @keyframes breath{0%,100%{opacity:.45}50%{opacity:1}}
+  #hint .dot{display:inline-block;margin-left:8px;width:6px;height:6px;border-radius:50%;
+    background:#ffd9a0;vertical-align:middle;animation:jump 1.4s infinite}
+  @keyframes jump{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+
+  /* 进度点 */
+  #dots{position:absolute;left:50%;transform:translateX(-50%);
+    bottom:calc(58px + env(safe-area-inset-bottom));display:flex;gap:7px;opacity:0;transition:opacity .4s}
+  #dots.on{opacity:.85}
+  #dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .4s}
+  #dots i.cur{background:#ffd9a0;box-shadow:0 0 10px rgba(255,200,140,.9);transform:scale(1.5)}
+
+  /* 3-2-1 倒计时 */
+  #count{position:absolute;left:0;right:0;top:34vh;text-align:center;opacity:0;transition:opacity .18s ease}
+  #count span{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+    font-size:clamp(110px,34vw,200px);font-weight:600;letter-spacing:.04em;
+    background:linear-gradient(160deg,#fff8e8,#ffd79a 45%,#fff1d4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 44px rgba(255,190,120,.75))}
+  #count em{display:block;font-style:normal;font-size:10px;letter-spacing:.4em;color:rgba(255,220,170,.5);margin-top:6px}
+  #sound{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;
+    padding:8px 14px;border-radius:999px;border:1px solid rgba(255,214,150,.32);
+    background:rgba(20,16,12,.55);color:#ffe6bf;font-size:11px;letter-spacing:.14em;
+    font-family:inherit;backdrop-filter:blur(8px);cursor:pointer;display:none}
 </style>
 </head>
 <body>
@@ -106,38 +111,26 @@
   <div class="ui">
     <div class="badge" id="badge">2026.12.25</div>
 
-    <div class="shot" id="shot1">
-      <div class="sparkles"></div>
-      <div class="frame"><img id="ph1" src="card1.jpg" alt=""></div>
-      <div class="cap"><i>S H O T &nbsp; 0 4</i>愿你岁岁有暖意，万事皆从容，<br><b>眼底有星光</b>。</div>
-    </div>
-
-    <div class="shot" id="shot2">
-      <div class="sparkles"></div>
-      <div class="frame"><img id="ph2" src="card4.jpg" alt=""></div>
-      <div class="cap"><i>S H O T &nbsp; 0 5</i>愿你所求皆如愿，所行化坦途，<br><b>多喜乐，常安宁</b>。</div>
-    </div>
-
-    <div class="shot" id="shot3">
-      <div class="sparkles"></div>
-      <div class="frame"><img id="ph3" src="card6.jpg" alt=""></div>
-      <div class="cap"><i>S H O T &nbsp; 0 6</i>愿我们慢慢相伴，<br><b>共赴许多温柔朝夕</b>。</div>
-    </div>
+    <div id="count"><span id="countNum">3</span><em>THE GIFT IS COMING</em></div>
 
     <div id="openword">
       <span>生日快乐</span>
       <em>HAPPY BIRTHDAY &nbsp;·&nbsp; 23</em>
     </div>
 
-    <div id="intro">
-      <div class="i1">2026.12.25</div>
-      <div class="i2">MERRY CHRISTMAS · HAPPY 23</div>
+    <div class="shot" id="shot1">
+      <div class="frame"><img id="ph1" src="card1.jpg" alt=""></div>
+      <div class="cap">愿你岁岁有暖意，万事皆从容，<br><b>眼底有星光</b>。</div>
     </div>
 
-    <button id="sound" aria-label="开启声音">♪ 开启声音</button>
+    <div class="shot" id="shot2">
+      <div class="frame"><img id="ph2" src="card4.jpg" alt=""></div>
+      <div class="cap">愿你所求皆如愿，所行化坦途，<br><b>多喜乐，常安宁</b>。</div>
+    </div>
 
-    <div id="headline">
-      <div class="cap"><i>S H O T &nbsp; 0 7</i>生辰恰逢圣诞，<br><b>王茹，23 岁生日快乐</b> ✨</div>
+    <div class="shot" id="shot3">
+      <div class="frame"><img id="ph3" src="card6.jpg" alt=""></div>
+      <div class="cap">愿我们慢慢相伴，<br><b>共赴许多温柔朝夕</b>。</div>
     </div>
 
     <div id="final">
@@ -148,8 +141,8 @@
         <div class="final-date">2026.12.25 · 23 岁</div>
         <div class="final-hr"></div>
         <div class="final-bless">
-          愿你所求皆如愿，所行化坦途，多喜乐，常安宁。<br>
           愿你岁岁有暖意，万事皆从容，眼底有星光。<br>
+          愿你所求皆如愿，所行化坦途，多喜乐，常安宁。<br>
           愿我们慢慢相伴，共赴许多温柔朝夕。
         </div>
         <div class="thumbs">
@@ -158,9 +151,14 @@
         <button id="replay">再 看 一 次</button>
       </div>
     </div>
+
+    <div id="hint">轻触屏幕继续<span class="dot"></span></div>
+    <div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 
+  <button id="sound" aria-label="开启声音">♪ 开启声音</button>
+
   <script src="three.min.js"></script>
-  <script src="scene.js"></script>
+  <script src="scene2.js"></script>
 </body>
 </html>
