@@ -462,7 +462,22 @@
     var g = b.build(1.25);
     g.obj.position.set(Math.cos(spot.a) * spot.rad, -0.02, Math.sin(spot.a) * spot.rad);
     g.mat.uniforms.uAlpha.value = 0;
+    g.obj.visible = false;
     return g;
+  });
+
+  // 清晰版小熊精灵（贴图，非粒子）
+  var bearTex = new THREE.CanvasTexture(bearSrc);
+  var bearSprites = BEAR_SPOTS.map(function (spot) {
+    var m = new THREE.SpriteMaterial({
+      map: bearTex, transparent: true, depthWrite: false, depthTest: false, opacity: 0
+    });
+    var sp = new THREE.Sprite(m);
+    sp.position.set(Math.cos(spot.a) * (spot.rad + 0.22), 0.40, Math.sin(spot.a) * (spot.rad + 0.22));
+    sp.scale.set(0.80, 0.80, 1);
+    sp.renderOrder = -1;
+    scene.add(sp);
+    return sp;
   });
 
   // 「2」「3」数字蜡烛
@@ -556,6 +571,7 @@
     gate: document.getElementById("gate"),
     loading: document.getElementById("loading"),
     gifttitle: document.getElementById("gifttitle"),
+    giftbox: document.getElementById("giftbox"),
     count: document.getElementById("count"),
     countNum: document.getElementById("countNum"),
     badge: document.getElementById("badge"),
@@ -613,12 +629,15 @@
 
     if (i === 1) {                     // 礼盒
       state.giftOpened = false;
-      giftBody.obj.visible = true;
-      giftLid.obj.visible = true;
+      if (el.giftbox) { el.giftbox.classList.remove("open"); el.giftbox.classList.add("on"); }
+      giftBody.obj.visible = false;
+      giftLid.obj.visible = false;
       restartGroup(giftBody, now + 0.15, 0.75, 3.2, 0.25, false);
       restartGroup(giftLid, now + 0.15, 0.75, 3.2, 0.25, false);
       burst.mat.uniforms.uAlpha.value = 0;
     }
+
+    if (el.giftbox && i !== 1) el.giftbox.classList.remove("on");
 
     if (i === 2) {                     // 蛋糕
       cake.obj.visible = true;
@@ -657,8 +676,10 @@
       if (state.giftOpened) return;
       state.giftOpened = true;
       state.giftOpenAt = clock;
+      if (el.giftbox) el.giftbox.classList.add("open");
       burstStart.set(burst.pos);
       burst.mat.uniforms.uAlpha.value = 1;
+      setTimeout(function () { if (state.i === 1) enterStep(2); }, 1150);
       return;
     }
     if (i === 6) return;               // 终卡不推进
@@ -719,7 +740,7 @@
     });
 
     // ---- 礼盒 ----
-    if (step === 1) {
+    if (step === 1 && !el.giftbox) {
       updateGroup(giftBody, clock);
       updateGroup(giftLid, clock);
       var wob = state.giftOpened ? 0 : 1;
@@ -769,10 +790,9 @@
       cakeA = win(st, 0.05, 0.7);
       if (step >= 3) cakeA *= 0.16;     // 照片页把蛋糕压暗做背景
       cake.mat.uniforms.uAlpha.value = cakeA;
-      bearGroups.forEach(function (g) {
-        updateGroup(g, clock);
-        g.obj.quaternion.copy(camera.quaternion);
-        g.mat.uniforms.uAlpha.value = cakeA * 0.85;
+      bearSprites.forEach(function (sp, bi) {
+        sp.material.opacity = cakeA;
+        sp.position.y = 0.40 + Math.sin(clock * 1.1 + bi * 1.3) * 0.022;
       });
       updateGroup(digitCandles, clock);
       digitCandles.obj.quaternion.copy(camera.quaternion);
