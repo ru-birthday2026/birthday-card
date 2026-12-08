@@ -237,7 +237,7 @@
       { r: 0.56, h: 0.38, y: 0.96 }
     ];
     tiers.forEach(function (tr, ti) {
-      var wallN = Math.round(2 * Math.PI * tr.r * tr.h * 1500);
+      var wallN = Math.round(2 * Math.PI * tr.r * tr.h * 2400);
       for (i = 0; i < wallN; i++) {
         a = rnd() * Math.PI * 2;
         y = tr.y + rnd() * tr.h;
@@ -253,7 +253,7 @@
         }
       }
       var topY = tr.y + tr.h;
-      var topN = Math.round(Math.PI * tr.r * tr.r * 660);
+      var topN = Math.round(Math.PI * tr.r * tr.r * 1050);
       for (i = 0; i < topN; i++) {
         a = rnd() * Math.PI * 2; r = tr.r * Math.sqrt(rnd());
         if (rnd() < 0.1) {
@@ -265,7 +265,7 @@
         }
       }
       // 轮廓高光：白色亮圈（星河糖霜感）
-      for (i = 0; i < 260; i++) {
+      for (i = 0; i < 380; i++) {
         a = rnd() * Math.PI * 2;
         b.add(Math.cos(a) * tr.r, topY + 0.01, Math.sin(a) * tr.r, [1, 1, 1], rr(2.0, 3.4));
       }
@@ -456,28 +456,19 @@
     }
   })();
   var bearGroups = BEAR_SPOTS.map(function (spot) {
-    var pts = sampleCanvas(bearSrc, 1000, 3, 1.12);
+    var pts = sampleCanvas(bearSrc, 5200, 2, 1.05);
     var b = new Builder();
-    pts.forEach(function (p) { b.add(p.x * spot.s, p.y * spot.s, (rnd() - 0.5) * 0.04, p.c, rr(1.1, 2.1)); });
-    var g = b.build(1.25);
-    g.obj.position.set(Math.cos(spot.a) * spot.rad, -0.02, Math.sin(spot.a) * spot.rad);
-    g.mat.uniforms.uAlpha.value = 0;
-    g.obj.visible = false;
-    return g;
-  });
-
-  // 清晰版小熊精灵（贴图，非粒子）
-  var bearTex = new THREE.CanvasTexture(bearSrc);
-  var bearSprites = BEAR_SPOTS.map(function (spot) {
-    var m = new THREE.SpriteMaterial({
-      map: bearTex, transparent: true, depthWrite: false, depthTest: false, opacity: 0
+    pts.forEach(function (p) {
+      var x = p.x * spot.s, y = p.y * spot.s;
+      b.add(x, y, 0, p.c, rr(1.05, 1.9));
     });
-    var sp = new THREE.Sprite(m);
-    sp.position.set(Math.cos(spot.a) * (spot.rad + 0.22), 0.40, Math.sin(spot.a) * (spot.rad + 0.22));
-    sp.scale.set(0.80, 0.80, 1);
-    sp.renderOrder = -1;
-    scene.add(sp);
-    return sp;
+    var g = b.build(1.0);
+    var rad = spot.rad + 0.22;
+    g.obj.position.set(Math.cos(spot.a) * rad, 0.55, Math.sin(spot.a) * rad);
+    g.mat.uniforms.uAlpha.value = 0;
+    g.obj.visible = true;
+    g.baseY = 0.55;
+    return g;
   });
 
   // 「2」「3」数字蜡烛
@@ -790,9 +781,16 @@
       cakeA = win(st, 0.05, 0.7);
       if (step >= 3) cakeA *= 0.16;     // 照片页把蛋糕压暗做背景
       cake.mat.uniforms.uAlpha.value = cakeA;
-      bearSprites.forEach(function (sp, bi) {
-        sp.material.opacity = cakeA;
-        sp.position.y = 0.40 + Math.sin(clock * 1.1 + bi * 1.3) * 0.022;
+      bearGroups.forEach(function (g, bi) {
+        updateGroup(g, clock);
+        g.mat.uniforms.uAlpha.value = cakeA;
+        g.obj.position.y = g.baseY + Math.sin(clock * 1.1 + bi * 1.3) * 0.02;
+        // 始终面向观众，并按左右镜像，让它们“朝蛋糕看”
+        g.obj.quaternion.copy(camera.quaternion);
+        var wx = Math.cos(BEAR_SPOTS[bi].a) * (BEAR_SPOTS[bi].rad + 0.22);
+        var wz = Math.sin(BEAR_SPOTS[bi].a) * (BEAR_SPOTS[bi].rad + 0.22);
+        var camSpace = new THREE.Vector3(wx, 0.55, wz).applyMatrix4(camera.matrixWorldInverse);
+        g.obj.scale.x = camSpace.x > 0 ? -1 : 1;
       });
       updateGroup(digitCandles, clock);
       digitCandles.obj.quaternion.copy(camera.quaternion);
