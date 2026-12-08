@@ -558,7 +558,7 @@
     } else if (step === 1) {     // 礼盒
       r = Math.max(4.6, fitRadius(1.9)); h = 1.7; ty = 0.85; th = 0;
     } else if (step === 2) {     // 蛋糕
-      r = Math.max(8.4, fitRadius(3.9)); h = 2.3; ty = 0.6; th = t * 0.12 - 0.5;
+      r = Math.max(8.6, fitRadius(4.1)); h = 3.5; ty = 0.45; th = t * 0.12 - 0.5;
     } else {
       r = Math.max(10.5, fitRadius(4.6)); h = 2.4; ty = 0.7; th = 2.4 + t * 0.05;
     }
