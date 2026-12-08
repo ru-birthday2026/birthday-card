@@ -225,11 +225,11 @@
     for (i = 0; i < 520; i++) {
       a = rnd() * Math.PI * 2; r = 1.5 * Math.sqrt(rnd());
       b.add(r * Math.cos(a), -0.03 + (rnd() - 0.5) * 0.02, r * Math.sin(a),
-        rainbow(0.62 + a / 6.2831 * 0.3, 0.5, 0.55 + rnd() * 0.2), rr(1.0, 1.9));
+        rainbow(0.64 + a / 6.2831 * 0.12, 0.55, 0.30 + rnd() * 0.22), rr(1.0, 1.9));
     }
     for (i = 0; i < 220; i++) {
       a = rnd() * Math.PI * 2;
-      b.add(Math.cos(a) * 1.5, -0.02, Math.sin(a) * 1.5, [1, 0.95, 0.9], rr(1.4, 2.6));
+      b.add(Math.cos(a) * 1.5, -0.02, Math.sin(a) * 1.5, mixRgb([0.85, 0.9, 1], [1, 1, 1], rnd()), rr(1.5, 2.8));
     }
     var tiers = [
       { r: 1.14, h: 0.52, y: 0.0 },
@@ -243,26 +243,36 @@
         y = tr.y + rnd() * tr.h;
         var rad = tr.r * (1 - 0.01 * rnd());
         var bright = 0.45 + 0.55 * (y - tr.y) / tr.h;
-        var hue = 0.58 + a / 6.2831 * 0.62 + ti * 0.07;
-        b.add(Math.cos(a) * rad, y, Math.sin(a) * rad,
-          rainbow(hue, 0.55 + 0.4 * rnd(), 0.36 + 0.36 * bright), rr(0.9, 1.8));
+        if (rnd() < 0.085) {
+          // 星河星屑：亮色小星
+          b.add(Math.cos(a) * rad, y, Math.sin(a) * rad,
+            rainbow(rnd(), 0.85, 0.78), rr(1.6, 3.0));
+        } else {
+          b.add(Math.cos(a) * rad, y, Math.sin(a) * rad,
+            mixRgb([0.13, 0.19, 0.42], [0.34, 0.30, 0.62], rnd() * bright), rr(0.9, 1.7));
+        }
       }
       var topY = tr.y + tr.h;
       var topN = Math.round(Math.PI * tr.r * tr.r * 660);
       for (i = 0; i < topN; i++) {
         a = rnd() * Math.PI * 2; r = tr.r * Math.sqrt(rnd());
-        b.add(Math.cos(a) * r, topY + (rnd() - 0.5) * 0.015, Math.sin(a) * r,
-          rainbow(0.56 + a / 6.2831 * 0.6 + ti * 0.06, 0.5 + 0.35 * rnd(), 0.5 + 0.3 * rnd()), rr(0.9, 1.8));
+        if (rnd() < 0.1) {
+          b.add(Math.cos(a) * r, topY + (rnd() - 0.5) * 0.015, Math.sin(a) * r,
+            rainbow(rnd(), 0.8, 0.8), rr(1.5, 2.9));
+        } else {
+          b.add(Math.cos(a) * r, topY + (rnd() - 0.5) * 0.015, Math.sin(a) * r,
+            mixRgb([0.15, 0.2, 0.44], [0.3, 0.26, 0.58], rnd()), rr(0.9, 1.7));
+        }
       }
       // 轮廓高光：白色亮圈（星河糖霜感）
       for (i = 0; i < 260; i++) {
         a = rnd() * Math.PI * 2;
-        b.add(Math.cos(a) * tr.r, topY + 0.01, Math.sin(a) * tr.r, [1, 0.98, 0.95], rr(1.6, 3.0));
+        b.add(Math.cos(a) * tr.r, topY + 0.01, Math.sin(a) * tr.r, [1, 1, 1], rr(2.0, 3.4));
       }
       for (i = 0; i < 190; i++) {
         a = rnd() * Math.PI * 2;
         b.add(Math.cos(a) * tr.r, tr.y + 0.006, Math.sin(a) * tr.r,
-          rainbow(0.62 + a / 6.2831 * 0.4, 0.6, 0.62), rr(1.3, 2.4));
+          mixRgb([0.9, 0.95, 1], [0.75, 0.7, 0.95], rnd()), rr(1.5, 2.8));
       }
       // 彩色糖珠（滴边）
       if (ti < 2) {
@@ -270,7 +280,7 @@
           a = rnd() * Math.PI * 2;
           var wave = 0.5 + 0.5 * Math.sin(a * 9 + ti * 2.3);
           b.add(Math.cos(a) * tr.r * 1.004, topY - 0.008 - wave * 0.05, Math.sin(a) * tr.r * 1.004,
-            rainbow(0.85 + rnd() * 0.25, 0.75, 0.62), rr(1.3, 2.5));
+            rainbow(rnd(), 0.85, 0.72), rr(1.4, 2.7));
         }
       }
     });
@@ -291,7 +301,7 @@
     for (i = 0; i < 700; i++) {
       a = rnd() * Math.PI * 2; r = 1.7 + rnd() * 1.7;
       b.add(Math.cos(a) * r, -0.04 + rnd() * 0.02, Math.sin(a) * r,
-        rainbow(0.6 + rnd() * 0.4, 0.4, 0.6 + rnd() * 0.2), rr(0.8, 1.8));
+        mixRgb([0.6, 0.75, 1], [1, 0.85, 0.6], rnd()), rr(0.8, 1.8));
     }
   }
 
@@ -330,59 +340,75 @@
     return sel.map(function (p) { return { x: (p.x - w / 2) * scale, y: (h / 2 - p.y) * scale, c: [p.r, p.g, p.b] }; });
   }
 
-  /* ================= 礼盒 ================= */
+  /* ================= 礼盒（白蓝冰晶款） ================= */
   function buildGift(bBody, bLid) {
-    var W = 1.10, D = 1.10, BODY_H = 0.74, LID_H = 0.20, Y0 = 0.0;
-    var gold = [1, 0.82, 0.42], deep = [1, 0.28, 0.34], pinkc = [1, 0.45, 0.55];
-    var lift = [0, BODY_H, 0];   // 盒体局部坐标从顶面开始
+    var W = 1.14, D = 1.14, BODY_H = 0.62, LID_H = 0.22, Y0 = 0.0;
+    var ICE = [0.96, 0.99, 1.0];
+    var ICE2 = [0.80, 0.90, 1.0];
+    var RIBBON = [0.32, 0.60, 0.98];
+    var RIB2 = [0.55, 0.80, 1.0];
+    var JEWEL = [0.45, 0.85, 1.0];
 
-    function facePoints(b, y0, y1, halfW, halfD, n, colFn) {
+    function facePoints(b, y0, y1, hw, hd, n, colFn) {
       for (var i = 0; i < n; i++) {
         var face = Math.floor(rnd() * 5);
-        var a, x, y, z, u = rnd(), v = rnd();
+        var x, y, z, u = rnd(), v = rnd();
         y = y0 + v * (y1 - y0);
-        if (face === 0) { x = -halfW + u * 2 * halfW; z = -halfD; }
-        else if (face === 1) { x = -halfW + u * 2 * halfW; z = halfD; }
-        else if (face === 2) { x = -halfW; z = -halfD + u * 2 * halfD; }
-        else if (face === 3) { x = halfW; z = -halfD + u * 2 * halfD; }
-        else { x = -halfW + u * 2 * halfW; z = -halfD + v * 2 * halfD; y = y0; }
-        var ribbonX = Math.abs(x) < 0.075, ribbonZ = Math.abs(z) < 0.075;
-        var col = (ribbonX || ribbonZ) ? gold : colFn(x, y, z);
-        b.add(x, y, z, col, rr(1.0, 2.0));
+        if (face === 0) { x = -hw + u * 2 * hw; z = -hd; }
+        else if (face === 1) { x = -hw + u * 2 * hw; z = hd; }
+        else if (face === 2) { x = -hw; z = -hd + u * 2 * hd; }
+        else if (face === 3) { x = hw; z = -hd + u * 2 * hd; }
+        else { x = -hw + u * 2 * hw; z = -hd + v * 2 * hd; y = y0; }
+        var ribbonX = Math.abs(x) < 0.065, ribbonZ = Math.abs(z) < 0.065;
+        var col = (ribbonX || ribbonZ) ? mixRgb(RIBBON, RIB2, rnd() * 0.6) : colFn(x, y, z);
+        b.add(x, y, z, col, (ribbonX || ribbonZ) ? rr(1.2, 2.3) : rr(1.0, 1.9));
       }
     }
 
-    // 盒体（带彩带）
-    facePoints(bBody, Y0, BODY_H, W / 2, D / 2, 5200, function (x, y) {
-      return mixRgb(deep, pinkc, clamp01(y / BODY_H) * 0.55 + 0.15);
+    // 盒体：冰白底 + 浅蓝花纹
+    facePoints(bBody, Y0, BODY_H, W / 2, D / 2, 5600, function (x, y, z) {
+      var pat = Math.sin(x * 9.5) * Math.cos(z * 9.5) + Math.sin(y * 7.0);
+      return mixRgb(ICE, ICE2, 0.25 + 0.35 * clamp01((pat + 1) * 0.5));
     });
-    // 盒体顶部（内衬，打开后能看到）
-    for (var i = 0; i < 1200; i++) {
+    // 盒体顶部内衬
+    for (var i = 0; i < 1400; i++) {
       var u = rr(-W / 2 + 0.03, W / 2 - 0.03), v = rr(-D / 2 + 0.03, D / 2 - 0.03);
-      bBody.add(u, BODY_H - 0.01, v, mixRgb([0.4, 0.2, 0.22], gold, rnd() * 0.5), rr(0.9, 1.8));
+      bBody.add(u, BODY_H - 0.01, v, mixRgb(ICE2, RIBBON, 0.35 * rnd()), rr(1.0, 1.9));
     }
-    // 盒盖
-    facePoints(bLid, 0, LID_H, W / 2 + 0.03, D / 2 + 0.03, 2600, function () { return mixRgb(deep, pinkc, 0.4); });
-    for (var k = 0; k < 1100; k++) {
-      var u2 = rr(-W / 2, W / 2), v2 = rr(-D / 2, D / 2);
-      var rib = Math.abs(u2) < 0.075 || Math.abs(v2) < 0.075;
-      bLid.add(u2, LID_H + 0.005, v2, rib ? gold : mixRgb(deep, pinkc, 0.55 + rnd() * 0.3), rr(1.0, 2.1));
+    // 盒盖（略大一圈）
+    facePoints(bLid, 0, LID_H, W / 2 + 0.04, D / 2 + 0.04, 3000, function (x, y) {
+      return mixRgb(ICE, ICE2, 0.15 + 0.45 * clamp01(y / LID_H));
+    });
+    for (var k = 0; k < 1400; k++) {
+      var u2 = rr(-W / 2 - 0.04, W / 2 + 0.04), v2 = rr(-D / 2 - 0.04, D / 2 + 0.04);
+      var rib = Math.abs(u2) < 0.065 || Math.abs(v2) < 0.065;
+      bLid.add(u2, LID_H + 0.005, v2, rib ? mixRgb(RIBBON, RIB2, rnd() * 0.5) : mixRgb(ICE, ICE2, 0.2 + rnd() * 0.4), rr(1.0, 2.1));
     }
-    // 蝴蝶结（两个环 + 中心结）
+    // 蝴蝶结：两片环 + 飘带 + 宝石
     for (var loop = 0; loop < 2; loop++) {
       var sgn = loop === 0 ? -1 : 1;
-      for (var kk = 0; kk < 620; kk++) {
+      for (var kk = 0; kk < 760; kk++) {
         var ang = rnd() * Math.PI * 2;
-        var rx = 0.115 * (0.65 + 0.35 * rnd()), rz = 0.075 * (0.65 + 0.35 * rnd());
-        var cx = sgn * 0.11 + Math.cos(ang) * rx * sgn;
+        var rx = 0.16 * (0.6 + 0.4 * rnd()), rz = 0.10 * (0.6 + 0.4 * rnd());
+        var cx = sgn * 0.15 + Math.cos(ang) * rx * sgn;
         var cz = Math.sin(ang) * rz * sgn;
-        bLid.add(cx, LID_H + 0.045 + Math.sin(ang) * 0.02, cz, mixRgb(gold, [1, 0.95, 0.8], rnd() * 0.5), rr(1.2, 2.4));
+        bLid.add(cx, LID_H + 0.06 + Math.sin(ang) * 0.03, cz,
+          mixRgb(RIB2, ICE, rnd() * 0.5), rr(1.3, 2.6));
       }
     }
-    for (var k2 = 0; k2 < 260; k2++) {
-      var t2 = rnd() * Math.PI * 2, rr2 = rnd() * 0.03;
-      bLid.add(Math.cos(t2) * rr2, LID_H + 0.045 + Math.sin(t2) * rr2, Math.cos(t2) * rr2, gold, rr(1.4, 2.6));
+    for (var k3 = 0; k3 < 520; k3++) {
+      var ang2 = Math.PI * 0.5 + rr(-0.9, 0.9);
+      var len = rnd() * 0.34;
+      bLid.add(Math.sin(ang2) * len * 0.8, LID_H + 0.05 - len * 0.55, Math.cos(ang2) * len * 0.35,
+        mixRgb(RIBBON, RIB2, rnd()), rr(1.1, 2.2));
     }
+    // 中心宝石
+    for (var j = 0; j < 420; j++) {
+      var jv = randSphere(0, 0.055);
+      bLid.add(jv[0] * 1.2, LID_H + 0.075 + jv[1] * 0.8, jv[2] * 0.6,
+        mixRgb(JEWEL, ICE, rnd() * 0.55), rr(1.6, 3.0));
+    }
+    bLid.add(0, LID_H + 0.075, 0.02, ICE, 4.0);
   }
 
   /* ================= 构建场景对象 ================= */
@@ -527,6 +553,9 @@
 
   /* ================= DOM ================= */
   var el = {
+    gate: document.getElementById("gate"),
+    loading: document.getElementById("loading"),
+    gifttitle: document.getElementById("gifttitle"),
     count: document.getElementById("count"),
     countNum: document.getElementById("countNum"),
     badge: document.getElementById("badge"),
@@ -546,7 +575,7 @@
 
   /* ================= 步骤机 ================= */
   var STEP_COUNT = 7;
-  var state = { i: 0, t0: 0, ready: false, giftOpened: false, giftOpenAt: 0 };
+  var state = { i: -1, t0: 0, ready: false, giftOpened: false, giftOpenAt: 0 };
   var clock = 0;   // 页面启动累计秒数
 
   var T = {
@@ -564,6 +593,7 @@
   function enterStep(i) {
     var now = clock;
     state.i = i;
+    if (el.gate) el.gate.classList.toggle("hide", i >= 0);
     state.t0 = now;
 
     // 默认隐藏
@@ -617,6 +647,11 @@
     if (e && e.target && (e.target === soundBtn || e.target.closest && e.target.closest("#final button"))) return;
     startAudio();
     var i = state.i;
+    if (i === -1) {                    // 轻触开启：立即开始音乐与 3-2-1
+      startAudio();
+      enterStep(0);
+      return;
+    }
     if (i === 0) return;               // 倒计时不可跳过
     if (i === 1) {                     // 点礼盒 → 打开
       if (state.giftOpened) return;
@@ -766,6 +801,11 @@
     if (step === 3 || step === 4 || step === 5) { showHint = true; el.hint.textContent = "轻触屏幕继续"; }
     el.hint.classList.toggle("on", showHint && step < 6);
 
+    if (el.gifttitle) {
+      var gtOn = step === 1 && !state.giftOpened;
+      el.gifttitle.style.opacity = gtOn ? String(win(st, 0.3, 0.9) * (1 - win(st, 0.9, 1.35) * 0)) : "0";
+    }
+
     // 3-2-1 倒计时（DOM 大字，稳定清晰）
     if (step === 0) {
       var idx = Math.min(2, Math.max(0, Math.floor((st - 0.30) / T.countdown)));
@@ -801,7 +841,13 @@
     if (step === 0 && clock > state.t0 + 0.55 + 3 * T.countdown + 0.35) enterStep(1);
 
     renderer.render(scene, camera);
-    window.__ready = true;
+    if (!window.__ready) {
+      window.__ready = true;
+      if (el.loading) {
+        el.loading.classList.add("hide");
+        setTimeout(function () { if (el.loading) el.loading.style.display = "none"; }, 700);
+      }
+    }
     requestAnimationFrame(frame);
   }
 
@@ -822,6 +868,6 @@
   window.__dbg = function () { return { count: document.getElementById("count").style.opacity + "/" + document.getElementById("countNum").textContent, i: state.i, st: +(clock - state.t0).toFixed(2), opened: state.giftOpened, clock: +clock.toFixed(2) }; };
   window.__openGift = function () { if (state.i === 1) { state.giftOpened = true; state.giftOpenAt = clock; burstStart.set(burst.pos); } };
 
-  enterStep(0);
+  enterStep(-1);
   requestAnimationFrame(frame);
 })();
